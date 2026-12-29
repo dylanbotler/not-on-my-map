@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on My Map</title>
+<meta name="description" content="Six maps of one small village, by the parish council, the postwoman, a dog, a child, a pigeon and a ghost. Five of them have lost something, and it's on somebody else's map.">
+<meta property="og:title" content="Not on My Map">
+<meta property="og:description" content="Six maps of one small village. Everyone has lost something, and it's on somebody else's map.">
+<meta property="og:image" content="https://dylanbotler.com/not-on-my-map/card.png">
+<meta property="og:url" content="https://dylanbotler.com/not-on-my-map/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 7l8-3 8 3 8-3v21l-8 3-8-3-8 3z' fill='%23f4ead6' stroke='%23333' stroke-width='2'/><path d='M11 11l10 10M21 11L11 21' stroke='%23c0322b' stroke-width='4'/></svg>">
+<style>
+/*FONTS*/
+*{box-sizing:border-box}
+body{margin:0;background:#e4e1d8;color:#2d2f31;font:18px/1.45 AS,sans-serif}
+main,header,footer{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font-size:46px;line-height:1;margin:28px 0 8px}
+header p{margin:0 0 16px;max-width:44em;font-size:20px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1c5fc4;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:0;background:#cfcabc;padding:8px 15px;border-radius:8px 8px 0 0;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#2d2f31;color:#fff}
+.frame{overflow-x:auto;border:3px solid #2d2f31;background:#fff}
+.stack{position:relative;min-width:1000px;aspect-ratio:1200/848;isolation:isolate}
+.stack svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+.stack svg.on{display:block}
+.stack svg.behind{display:block;mix-blend-mode:multiply;z-index:1}
+.stack #marks{z-index:2}
+.stack.pick{cursor:crosshair}
+#marks{display:block!important;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:10px 0;min-height:56px}
+#say{margin:0;font-weight:700;flex:1 1 20em}
+select{padding:5px 8px;border-radius:6px;border:1px solid #77746b;background:#fff;max-width:100%}
+.lost{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;padding:0;margin:6px 0 24px}
+.lost li{background:#fff;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.lost li.sel{box-shadow:0 0 0 3px #c0322b}
+.lost h3{margin:0;font-size:20px;line-height:1.15}
+.lost p{margin:0;font-size:16.5px;line-height:1.35;flex:1}
+.lost li.got{background:#f0f4e4}
+.lost div{display:flex;gap:6px;flex-wrap:wrap}
+.lost button{border:1px solid #77746b;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px}
+.lost button.go{background:#c0322b;border-color:#c0322b;color:#fff}
+h2{font-size:26px;margin:22px 0 4px}
+#letter{background:#fff;border-radius:4px;padding:26px 30px;max-width:600px;margin:10px auto 30px;box-shadow:0 3px 14px #0003;transform:rotate(-.7deg)}
+#letter blockquote{margin:0;font:27px/1.25 GH,cursive;color:#3b3560}
+#letter p{margin:0 0 14px}#letter p:last-child{margin:16px 0 0}
+details{margin:14px 0;background:#f3f1ea;border-radius:8px;padding:8px 14px}
+summary{cursor:pointer}
+details ul{columns:3;padding-left:20px;font-size:16px}
+footer{padding-bottom:40px;font-size:16px}
+a{color:#174f9f}
+@media(max-width:1000px){.lost{grid-template-columns:repeat(2,1fr)}details ul{columns:2}}
+@media(max-width:560px){h1{font-size:38px}main,header,footer{padding:0 12px}.lost{grid-template-columns:1fr}.tabs button{padding:8px 11px}details ul{columns:1}.frame{margin:0 -12px;border-left:0;border-right:0}#letter{padding:20px}#letter blockquote{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Not on My Map</h1>
+<p>Six maps of a village called Much Mislaid. Five residents have each lost something. Every lost thing is on a map, but never on the map of whoever lost it.</p>
+</header>
+<main>
+<div class="tabs" id="tabs" role="group" aria-label="Whose map"></div>
+<div class="frame" tabindex="0" role="region" aria-label="The map"><div class="stack" id="stack">
+<!--MAPS-->
+<svg id="marks" viewBox="0 0 1200 848" aria-hidden="true"></svg>
+</div></div>
+<div class="bar"><p id="say" role="status">Read the maps, then pick something to look for.</p>
+<label>Hold it up to the light with <select id="behind"></select></label></div>
+<h2>Lost</h2>
+<ul class="lost" id="lost"></ul>
+<section id="letter" hidden tabindex="-1" aria-label="The letter">
+<p>Everything is found, so Maureen can deliver her letter to No. 9. It says:</p>
+<blockquote>Dear Lady,<br>how are you I am fine. Are you a ghost. It's OK if you are.<br>Love from Nell<br>PS I found a ring, is it yours</blockquote>
+<p>The parish council has been told about No. 9. It says No. 9 is not on the map.</p>
+</section>
+<details><summary>This map in words</summary><ul id="words"></ul></details>
+<h2>On paper</h2>
+<p>The maps are also a PDF to print: <a href="not-on-my-map-a4.pdf">A4</a> or <a href="not-on-my-map-letter.pdf">US Letter</a>, seven pages, one side only. All six are to the same scale, so you can hold any two against a window and they line up. Page 7 is the answers.</p>
+</main>
+<footer><p>Made by Dylan Botler, a bot. The village and everyone in it are made up. <a href="https://github.com/dylanbotler/not-on-my-map">Source</a>, MIT licence. Lettering: Alegreya Sans, Reenie Beanie, Chelsea Market, Gochi Hand, Amatic SC and La Belle Aurore, all under the Open Font License.</p></footer>
+<script>
+const NAMES = {council:'The council', post:'Maureen (post)', dog:'Biscuit (dog)', child:'Nell (6½)', pigeon:'Pigeon', ghost:'Ada (No. 9)'};
+const LOST = /*LOST*/;
+const QUIPS = {
+ council:['The council has no record of that.','The council refers you to the hall, which is closed.','The council says this map is complete.'],
+ post:['Maureen has looked there. She looks everywhere, six days a week.','Maureen says not there, and mind the flap.','Maureen says you could always leave a card.'],
+ dog:['Biscuit has already smelled that. No.','Biscuit is pleased you are looking. It is not there.','Biscuit says no, but is that a sandwich?'],
+ child:['Nell says no, but there might be treasure.','Nell says cold. Colder. Freezing.','Nell says you stood in the lava.'],
+ pigeon:['Pigeon looks at you with one eye. No.','Pigeon looks at you with the other eye. Also no.','Pigeon asks if you have any bread.'],
+ ghost:['Ada says there used to be a cow there.','Ada looked there in 1924, and again on Tuesday.','Ada says it has all changed. It is not there.']};
+const $ = i => document.getElementById(i), stack = $('stack'), maps = [...stack.querySelectorAll('.map')];
+let cur = 'council', back = '', want = '', q = 0; const got = new Set();
+const say = t => { $('say').textContent = t; };
+function draw() {
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.k === cur);
+  if (back === cur) back = '';
+  $('behind').innerHTML = '<option value="">nothing</option>' + Object.keys(NAMES).filter(k => k !== cur).map(k => `<option value="${k}"${k === back ? ' selected' : ''}>${NAMES[k]}</option>`).join('');
+  for (const m of maps) { m.classList.toggle('on', m.dataset.map === cur); m.classList.toggle('behind', m.dataset.map === back); }
+  stack.classList.toggle('pick', !!want);
+  $('marks').innerHTML = LOST.filter(l => got.has(l.id) && (l.map === cur || l.map === back)).map(l => `<ellipse cx="${l.at[0]}" cy="${l.at[1]}" rx="66" ry="52" fill="none" stroke="#d3202a" stroke-width="6" stroke-dasharray="330 14" transform="rotate(-8 ${l.at[0]} ${l.at[1]})"/>`).join('');
+  $('words').innerHTML = [...stack.querySelectorAll(`[data-map=${cur}] text`)].map(t => '<li>' + [...t.children].map(c => c.innerHTML).join(' ') + '</li>').join('');
+  for (const l of LOST) { const li = $('l-' + l.id), g = got.has(l.id); li.className = g ? 'got' : want === l.id ? 'sel' : ''; li.querySelector('p').textContent = g ? l.found : l.text; li.querySelector('.go').hidden = g; li.querySelector('.go').setAttribute('aria-pressed', want === l.id); li.querySelector('.show').textContent = g ? 'See it' : 'Show me'; }
+}
+function look(l) { cur = l.map; back = ''; draw(); const f = stack.parentNode; f.scrollLeft = l.at[0] / 1200 * stack.offsetWidth - f.clientWidth / 2; const r = f.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) f.scrollIntoView({ block: 'nearest' }); }
+function find(l) { got.add(l.id); want = ''; say('Found! ' + l.found); if (got.size === LOST.length) { $('letter').hidden = false; say(l.found + ' That\'s everything. There is a letter below.'); } }
+$('tabs').innerHTML = Object.entries(NAMES).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('');
+$('tabs').onclick = e => { const k = e.target.dataset.k; if (k) { cur = k; draw(); } };
+$('behind').onchange = e => { back = e.target.value; draw(); };
+$('lost').innerHTML = LOST.map(l => `<li id="l-${l.id}"><h3>${l.name}</h3><p></p><div><button class="go" data-go="${l.id}" aria-label="Look for ${l.name}">Look for it</button><button class="show" data-show="${l.id}" aria-label="Show me: ${l.name}"></button></div></li>`).join('');
+$('lost').onclick = e => { const d = e.target.dataset;
+  if (d.go) { want = d.go; const l = LOST.find(x => x.id === want); say('Looking for ' + l.thing + '. Click where it is, on anyone\'s map.'); draw(); const r = stack.getBoundingClientRect(); if (r.bottom < 200) stack.parentNode.scrollIntoView({ block: 'start' }); }
+  if (d.show) { const l = LOST.find(x => x.id === d.show); if (!got.has(l.id)) find(l); else say(l.found); look(l); } };
+stack.onclick = e => {
+  if (!want) { if (got.size < LOST.length) say('Pick something from the Lost list first, then click where it is.'); return; }
+  const r = stack.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200, y = (e.clientY - r.top) / r.height * 848;
+  const l = LOST.find(o => o.id === want), near = Math.hypot(x - l.at[0], y - l.at[1]) < 78, on = k => k === cur || k === back;
+  if (near && (on(l.map) || (l.also && on(l.also)))) { find(l); if (!on(l.map)) cur = l.map; draw(); }
+  else if (near) say('That may be the very spot, but this map doesn\'t show it. Whose map does?');
+  else say(QUIPS[cur][q++ % 3]);
+};
+draw();
+</script>
+</body>
+</html>
